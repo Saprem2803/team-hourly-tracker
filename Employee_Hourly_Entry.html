@@ -2316,5 +2316,152 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 </script>
+<script>
+/* Doomsday theme add-on: look, fonts and live wallpaper only.
+   Load AFTER the main script, just before </body>. */
+(() => {
+const font = document.createElement("link");
+font.rel = "stylesheet";
+font.href = "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Cinzel:wght@700;900&display=swap";
+document.head.appendChild(font);
+
+const style = document.createElement("style");
+style.textContent = `
+:root {
+  --avengers-bg:#030605; --avengers-panel:rgba(12,20,17,.92);
+  --avengers-arc:#4dffa0; --avengers-arc-dim:rgba(77,255,160,.6);
+  --avengers-doom:#b6ff3b; --avengers-crimson:#ff3b30; --avengers-gold:#e0ac3e;
+  --avengers-text:#e6eee9; --avengers-text-muted:rgba(214,230,220,.66);
+  --avengers-border:rgba(120,190,150,.3);
+  --avengers-glow:0 14px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(220,255,235,.09);
+  --metal-line:linear-gradient(90deg,transparent,#4dffa0,transparent);
+}
+body,.field label,.attendance-label,.forgot-password-button { font-family:'Chakra Petch',sans-serif; }
+.clock-time,.header-title,.card-title,.login-title,.password-title,.login-logo,.avatar,
+.login-button,.logout-button,.primary-button,.performance-title,.metric-value,.hourly-total,
+.remarks-title,.reminder-title,.reminder-cta,.notify-permission-btn,.attendance-label,.hour-status {
+  font-family:'Cinzel',serif; font-weight:700;
+}
+.header,.card,.login-card,.password-card,.identity-item,.performance-card,.hour-row,#clockWidget {
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+}
+.header,.card,.login-card,.password-card { border-bottom-width:3px; }
+.header { text-align:center; padding-top:34px; border-top-width:3px; }
+.header-title,.login-title,.password-title {
+  font-weight:900; text-shadow:none; color:transparent;
+  background:linear-gradient(180deg,#fff 15%,#9fb5a9 50%,#e9fff3 58%,#4f7a64);
+  -webkit-background-clip:text; background-clip:text;
+  filter:drop-shadow(0 0 12px rgba(77,255,160,.55));
+}
+.header-title { font-size:clamp(25px,4.6vw,46px); }
+.login-button,.logout-button,.primary-button {
+  color:#03130a; border-color:#a8ffd0; background:linear-gradient(180deg,#8dffc2,#23b866);
+}
+.login-button:hover,.logout-button:hover,.primary-button:hover { background:linear-gradient(180deg,#c4ffdf,#3ce085); }
+.hour-row { background:linear-gradient(180deg,rgba(18,28,23,.9),rgba(4,9,7,.92)); border-top-width:2px; }
+.shift-select option { background:#08110d; }
+.login-logo,.password-icon,.avatar { border-radius:50%; box-shadow:0 0 0 4px #0b120f,0 0 0 5px var(--avengers-border),0 0 24px rgba(77,255,160,.35); }
+button:focus-visible,select:focus-visible { outline:2px solid #b6ff3b; outline-offset:2px; }
+@media (prefers-reduced-motion:reduce) { .hour-row.current,.reminder-banner,.reminder-icon { animation:none; } }
+`;
+document.head.appendChild(style);
+
+/* ---------- Live wallpaper: storm, rift rings, lightning, embers ---------- */
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const embers = Array.from({ length: 70 }, () => ({
+  x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + .4,
+  v: Math.random() * .03 + .01, red: Math.random() < .15
+}));
+let bolt = null, nextBolt = performance.now() + 2500, last = performance.now();
+
+function glow(x, y, radius, color) {
+  const g = skyCtx.createRadialGradient(x, y, 0, x, y, radius);
+  g.addColorStop(0, color);
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  skyCtx.fillStyle = g;
+  skyCtx.fillRect(0, 0, W, H);
+}
+
+window.drawTronGrid = function (now) {
+  const dt = Math.min(Math.max(now - last, 0) / 1000, .1);
+  last = now;
+  const t = calm ? 0 : now / 1000, R = Math.min(W, H) * .42;
+
+  skyCtx.fillStyle = "#030605";
+  skyCtx.fillRect(0, 0, W, H);
+  glow(W * (.2 + .08 * Math.sin(t * .13)), H * .15, W * .55, "rgba(30,120,75,.30)");
+  glow(W * (.82 + .07 * Math.cos(t * .1)), H * .3, W * .5, "rgba(20,90,70,.28)");
+  glow(W / 2, H * 1.05, W * .6, "rgba(130,30,20,.30)");
+  glow(W / 2, H * .42, R * (1.15 + .06 * Math.sin(t * 1.4)), "rgba(77,255,160,.17)");
+
+  [[1, .06, [90, 24], 2], [.82, -.1, [4, 14], 9], [.64, .16, [50, 18, 8, 18], 2]].forEach(([size, speed, dash, width]) => {
+    skyCtx.save();
+    skyCtx.translate(W / 2, H * .42);
+    skyCtx.rotate(t * speed);
+    skyCtx.setLineDash(dash);
+    skyCtx.lineWidth = width;
+    skyCtx.strokeStyle = "rgba(100,255,170,.2)";
+    skyCtx.beginPath();
+    skyCtx.arc(0, 0, R * size, 0, Math.PI * 2);
+    skyCtx.stroke();
+    skyCtx.restore();
+  });
+
+  if (!calm && now > nextBolt) {
+    let x = Math.random() * W, y = 0;
+    const points = [[x, y]];
+    while (y < H * .65) {
+      x += (Math.random() - .5) * 90;
+      y += Math.random() * 45 + 15;
+      points.push([x, y]);
+    }
+    bolt = { points, born: now };
+    nextBolt = now + 3500 + Math.random() * 5000;
+  }
+  if (bolt) {
+    const life = 1 - (now - bolt.born) / 450;
+    if (life <= 0) bolt = null;
+    else {
+      skyCtx.beginPath();
+      bolt.points.forEach(([x, y], i) => i ? skyCtx.lineTo(x, y) : skyCtx.moveTo(x, y));
+      [[9, `rgba(120,255,180,${life * .25})`], [1.5, `rgba(230,255,240,${life * .8})`]].forEach(([w, c]) => {
+        skyCtx.lineWidth = w;
+        skyCtx.strokeStyle = c;
+        skyCtx.stroke();
+      });
+    }
+  }
+
+  embers.forEach((e, i) => {
+    if (!calm) e.y -= e.v * dt;
+    if (e.y < 0) { e.y = 1; e.x = Math.random(); }
+    skyCtx.fillStyle = e.red ? "rgba(255,90,50,.75)" : "rgba(150,255,190,.6)";
+    skyCtx.beginPath();
+    skyCtx.arc(e.x * W + Math.sin(t + i) * 12, e.y * H, e.r, 0, Math.PI * 2);
+    skyCtx.fill();
+  });
+
+  skyCtx.fillStyle = "rgba(3,6,5,.35)";
+  skyCtx.fillRect(0, 0, W, H);
+
+  if (!calm) requestAnimationFrame(window.drawTronGrid);
+};
+if (calm) window.addEventListener("resize", () => requestAnimationFrame(window.drawTronGrid));
+
+/* ---------- Fix: reminder banner and notification box ---------- */
+const originalCheckHourReminder = window.checkHourReminder;
+window.checkHourReminder = function () {
+  originalCheckHourReminder();
+  const index = getCurrentHourIndex();
+  if (me && index >= 0 && isWithinReminderWindow(index)) show("reminderBanner");
+};
+window.maybeShowNotificationPrompt = function () {
+  if ("Notification" in window && Notification.permission === "default") {
+    show("notifyPermission");
+    $("notifyPermission").classList.add("active");
+  }
+};
+})();
+</script>
 </body>
 </html>
