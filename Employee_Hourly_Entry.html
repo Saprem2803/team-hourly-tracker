@@ -6,27 +6,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Hourly Production</title>
     
-    <!-- Fonts for Tron Theme -->
+    <!-- Fonts for Avengers: Doomsday Theme -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
         /* =========================================================
-           TRON: LEGACY NEON THEME
+           AVENGERS: DOOMSDAY THEME
+           — Vibranium metal, arc-reactor cyan, doom-green energy
         ========================================================= */
         :root {
-            --tron-bg: #02050b;
-            --tron-panel: rgba(4, 10, 20, 0.85);
-            --tron-cyan: #00f0ff;
-            --tron-magenta: #ff00a0;
-            --tron-purple: #8a2be2;
-            --tron-text: #d1f4ff;
-            --tron-text-muted: rgba(209, 244, 255, 0.65);
-            --tron-border: rgba(0, 240, 255, 0.4);
-            --tron-glow: 0 0 15px rgba(0, 240, 255, 0.4), inset 0 0 20px rgba(0, 240, 255, 0.05);
+            --avengers-bg: #08090c;
+            --avengers-panel: rgba(14, 18, 26, 0.88);
+            --avengers-arc: #00e5ff;
+            --avengers-arc-dim: rgba(0, 229, 255, 0.6);
+            --avengers-doom: #39ff14;
+            --avengers-doom-dim: rgba(57, 255, 20, 0.5);
+            --avengers-crimson: #e62429;
+            --avengers-gold: #c9a227;
+            --avengers-text: #e8edf2;
+            --avengers-text-muted: rgba(232, 237, 242, 0.55);
+            --avengers-border: rgba(0, 229, 255, 0.28);
+            --avengers-glow: 0 0 18px rgba(0, 229, 255, 0.22), inset 0 0 24px rgba(0, 229, 255, 0.03);
+            --metal-line: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.5), transparent);
         }
 
         * { box-sizing: border-box; }
@@ -34,11 +39,11 @@
         
         body {
             font-family: 'Rajdhani', sans-serif;
-            background-color: var(--tron-bg);
-            color: var(--tron-text);
+            background-color: var(--avengers-bg);
+            color: var(--avengers-text);
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
         }
 
         #skyCanvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: block; z-index: -1; pointer-events: none; }
@@ -51,179 +56,195 @@
         /* ================= CLOCK WIDGET ================= */
         #clockWidget {
             position: fixed; top: 18px; right: 18px; z-index: 200;
-            padding: 14px 20px 15px; border-radius: 8px;
-            background: var(--tron-panel);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--tron-cyan);
-            box-shadow: 0 0 20px rgba(0,240,255,0.3), inset 0 0 15px rgba(0,240,255,0.1);
-            color: var(--tron-text); text-align: right; pointer-events: none;
+            padding: 14px 20px 15px; border-radius: 3px;
+            background: var(--avengers-panel);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--avengers-border);
+            border-top: 2px solid var(--avengers-arc);
+            box-shadow: 0 0 22px rgba(0,229,255,0.18), inset 0 0 20px rgba(0,229,255,0.04);
+            color: var(--avengers-text); text-align: right; pointer-events: none;
             min-width: 178px; font-variant-numeric: tabular-nums;
         }
         .clock-time { 
-            font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 700; 
-            letter-spacing: 2px; line-height: 1; color: #fff; 
-            text-shadow: 0 0 10px var(--tron-cyan); 
+            font-family: 'Bebas Neue', sans-serif; font-size: 26px; font-weight: 400; 
+            letter-spacing: 3px; line-height: 1; color: #fff; 
+            text-shadow: 0 0 14px var(--avengers-arc); 
         }
-        .clock-time .clock-seconds { font-size: 13px; color: var(--tron-cyan); margin-left: 4px; }
-        .clock-time .clock-ampm { font-size: 11px; font-weight: 700; color: var(--tron-magenta); margin-left: 6px; vertical-align: top; text-shadow: 0 0 8px var(--tron-magenta); }
-        .clock-date { margin-top: 8px; font-family: 'Share Tech Mono', monospace; font-size: 11.5px; color: var(--tron-cyan); text-transform: uppercase; letter-spacing: 1px; }
-        .clock-greeting { margin-top: 6px; font-size: 12px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1.5px; text-shadow: 0 0 8px var(--tron-magenta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; margin-left: auto; line-height: 1.3; }
+        .clock-time .clock-seconds { font-size: 13px; color: var(--avengers-arc); margin-left: 4px; font-family: 'Share Tech Mono', monospace; }
+        .clock-time .clock-ampm { font-size: 11px; font-weight: 700; color: var(--avengers-doom); margin-left: 6px; vertical-align: top; text-shadow: 0 0 10px var(--avengers-doom); font-family: 'Share Tech Mono', monospace; }
+        .clock-date { margin-top: 8px; font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--avengers-arc); text-transform: uppercase; letter-spacing: 1.5px; }
+        .clock-greeting { margin-top: 6px; font-size: 12px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1.5px; text-shadow: 0 0 10px var(--avengers-doom); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; margin-left: auto; line-height: 1.3; }
 
         @media (max-width: 600px) {
             #clockWidget { top: 10px; right: 10px; padding: 10px 14px; min-width: 148px; }
-            .clock-time { font-size: 20px; }
+            .clock-time { font-size: 21px; }
         }
 
         /* ================= BUTTONS & INPUTS ================= */
         button, input, select, textarea { font-family: inherit; }
         
         .login-button, .logout-button, .primary-button {
-            border: 1px solid var(--tron-cyan); cursor: pointer; border-radius: 4px; 
-            font-family: 'Orbitron', sans-serif; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 2px; transition: all 0.2s ease;
-            background: rgba(0, 240, 255, 0.1); color: var(--tron-cyan);
-            box-shadow: 0 0 15px rgba(0,240,255,0.2), inset 0 0 10px rgba(0,240,255,0.1);
+            border: 1px solid var(--avengers-arc); cursor: pointer; border-radius: 2px; 
+            font-family: 'Bebas Neue', sans-serif; font-weight: 400; text-transform: uppercase;
+            letter-spacing: 2.5px; transition: all 0.2s ease; font-size: 16px;
+            background: rgba(0, 229, 255, 0.08); color: var(--avengers-arc);
+            box-shadow: 0 0 16px rgba(0,229,255,0.15), inset 0 0 12px rgba(0,229,255,0.05);
+            padding: 13px 22px;
         }
         .login-button:hover, .logout-button:hover, .primary-button:hover {
-            background: rgba(0, 240, 255, 0.2); box-shadow: 0 0 25px rgba(0,240,255,0.6); transform: translateY(-1px);
+            background: rgba(0, 229, 255, 0.18); box-shadow: 0 0 28px rgba(0,229,255,0.5); transform: translateY(-1px);
         }
         .login-button:disabled, .logout-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 
         .field { margin-bottom: 18px; }
-        .field label { display: block; font-size: 12px; font-weight: 700; color: var(--tron-cyan); margin-bottom: 8px; letter-spacing: 1.5px; text-transform: uppercase; }
+        .field label { display: block; font-size: 11px; font-weight: 700; color: var(--avengers-arc); margin-bottom: 8px; letter-spacing: 2px; text-transform: uppercase; font-family: 'Rajdhani', sans-serif; }
         .field input, .field select { 
-            width: 100%; padding: 14px 16px; border: 1px solid var(--tron-border); border-radius: 4px; 
-            outline: none; font-size: 15px; background: rgba(0,0,0,0.5); color: #fff; 
+            width: 100%; padding: 13px 16px; border: 1px solid var(--avengers-border); border-radius: 2px; 
+            outline: none; font-size: 14px; background: rgba(0,0,0,0.55); color: #fff; 
             transition: 0.2s; font-family: 'Share Tech Mono', monospace;
         }
-        .field input::placeholder { color: rgba(255,255,255,0.3); }
+        .field input::placeholder { color: rgba(255,255,255,0.25); }
         .field input:focus, .field select:focus { 
-            border-color: var(--tron-cyan); background: rgba(0,240,255,0.05); 
-            box-shadow: 0 0 15px rgba(0,240,255,0.3); 
+            border-color: var(--avengers-arc); background: rgba(0,229,255,0.04); 
+            box-shadow: 0 0 18px rgba(0,229,255,0.25); 
         }
         .shift-select { 
-            width: 100%; padding: 6px 8px; border-radius: 4px; border: 1px solid var(--tron-border); 
-            background: rgba(0,0,0,0.5); color: var(--tron-cyan); font-size: 14px; font-weight: 600; 
+            width: 100%; padding: 6px 8px; border-radius: 2px; border: 1px solid var(--avengers-border); 
+            background: rgba(0,0,0,0.55); color: var(--avengers-arc); font-size: 13px; font-weight: 600; 
             cursor: pointer; font-family: 'Share Tech Mono', monospace;
         }
-        .shift-select:focus { outline: none; border-color: var(--tron-cyan); box-shadow: 0 0 10px rgba(0,240,255,0.3); }
+        .shift-select:focus { outline: none; border-color: var(--avengers-arc); box-shadow: 0 0 12px rgba(0,229,255,0.25); }
 
         /* ================= HEADER ================= */
         .header {
-            background: var(--tron-panel);
-            border-radius: 8px; padding: 26px 32px; border: 1px solid var(--tron-border);
-            box-shadow: var(--tron-glow); margin-bottom: 22px; position: relative; overflow: hidden;
+            background: var(--avengers-panel);
+            border-radius: 3px; padding: 26px 32px; border: 1px solid var(--avengers-border);
+            border-top: 2px solid var(--avengers-arc);
+            box-shadow: var(--avengers-glow); margin-bottom: 22px; position: relative; overflow: hidden;
         }
         .header::after { 
-            content: ""; position: absolute; width: 250px; height: 250px; border-radius: 50%; 
-            background: radial-gradient(circle, rgba(255,0,160,0.15), transparent 70%); 
-            right: -80px; top: -120px; pointer-events: none;
+            content: ""; position: absolute; width: 280px; height: 280px; border-radius: 50%; 
+            background: radial-gradient(circle, rgba(57,255,20,0.10), transparent 70%); 
+            right: -90px; top: -130px; pointer-events: none;
+        }
+        .header::before { 
+            content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+            background: var(--metal-line); pointer-events: none;
         }
         .header-content { position: relative; z-index: 2; }
         .header-title { 
-            margin: 0; font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 900; 
-            letter-spacing: 3px; text-transform: uppercase; color: #fff; text-shadow: 0 0 12px var(--tron-cyan);
+            margin: 0; font-family: 'Bebas Neue', sans-serif; font-size: 34px; font-weight: 400; 
+            letter-spacing: 4px; text-transform: uppercase; color: #fff; 
+            text-shadow: 0 0 18px var(--avengers-arc), 0 0 40px rgba(0,229,255,0.3);
         }
-        .header-subtitle { margin-top: 8px; font-size: 14px; color: var(--tron-text-muted); font-weight: 500; }
+        .header-subtitle { margin-top: 8px; font-size: 14px; color: var(--avengers-text-muted); font-weight: 500; }
         .header-date { 
             margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; 
-            background: rgba(0,240,255,0.1); border: 1px solid var(--tron-cyan); 
-            padding: 8px 14px; border-radius: 4px; font-family: 'Share Tech Mono', monospace; 
-            font-size: 13px; color: var(--tron-cyan); box-shadow: 0 0 10px rgba(0,240,255,0.2);
+            background: rgba(0,229,255,0.06); border: 1px solid var(--avengers-border); 
+            border-left: 3px solid var(--avengers-arc);
+            padding: 8px 14px; border-radius: 2px; font-family: 'Share Tech Mono', monospace; 
+            font-size: 12px; color: var(--avengers-arc); box-shadow: 0 0 12px rgba(0,229,255,0.1);
         }
 
         /* ================= CARDS ================= */
         .card { 
-            background: var(--tron-panel); backdrop-filter: blur(10px);
-            border-radius: 8px; padding: 24px; margin-bottom: 18px; 
-            border: 1px solid var(--tron-border); box-shadow: var(--tron-glow);
-            color: var(--tron-text); 
+            background: var(--avengers-panel); backdrop-filter: blur(12px);
+            border-radius: 3px; padding: 24px; margin-bottom: 18px; 
+            border: 1px solid var(--avengers-border); box-shadow: var(--avengers-glow);
+            color: var(--avengers-text); position: relative;
+        }
+        .card::before {
+            content: ""; position: absolute; top: 0; left: 24px; right: 24px; height: 1px;
+            background: var(--metal-line); pointer-events: none;
         }
         .card-title { 
-            font-family: 'Orbitron', sans-serif; font-size: 16px; font-weight: 700; 
-            margin-bottom: 15px; color: var(--tron-cyan); letter-spacing: 2px; 
-            text-transform: uppercase; text-shadow: 0 0 8px rgba(0,240,255,0.5);
+            font-family: 'Bebas Neue', sans-serif; font-size: 19px; font-weight: 400; 
+            margin-bottom: 15px; color: var(--avengers-arc); letter-spacing: 3px; 
+            text-transform: uppercase; text-shadow: 0 0 10px rgba(0,229,255,0.4);
         }
         .loading-card, .fatal-card { text-align: center; padding: 44px; }
         
         .spinner { 
-            width: 42px; height: 42px; border: 3px solid rgba(0,240,255,0.1); border-top-color: var(--tron-cyan); 
+            width: 46px; height: 46px; border: 3px solid rgba(0,229,255,0.08); border-top-color: var(--avengers-arc); 
             border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 15px; 
-            box-shadow: 0 0 15px rgba(0,240,255,0.3);
+            box-shadow: 0 0 18px rgba(0,229,255,0.25);
         }
         @keyframes spin { to { transform: rotate(360deg); } }
 
         /* ================= LOGIN / PASSWORD ================= */
         .login-wrapper, .password-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 25px; position: relative; z-index: 1; }
         .login-card, .password-card { 
-            width: 100%; max-width: 450px; background: var(--tron-panel); backdrop-filter: blur(15px);
-            border-radius: 8px; padding: 36px; border: 1px solid var(--tron-cyan); 
-            box-shadow: 0 0 30px rgba(0,240,255,0.2), inset 0 0 20px rgba(0,240,255,0.05); 
+            width: 100%; max-width: 450px; background: var(--avengers-panel); backdrop-filter: blur(16px);
+            border-radius: 3px; padding: 36px; border: 1px solid var(--avengers-border); 
+            border-top: 2px solid var(--avengers-arc);
+            box-shadow: 0 0 36px rgba(0,229,255,0.14), inset 0 0 24px rgba(0,229,255,0.03); 
         }
         .login-logo, .password-icon { 
-            width: 68px; height: 68px; border-radius: 8px; 
-            background: rgba(0,240,255,0.1); border: 1px solid var(--tron-cyan);
+            width: 68px; height: 68px; border-radius: 3px; 
+            background: rgba(0,229,255,0.07); border: 1px solid var(--avengers-arc);
             display: flex; align-items: center; justify-content: center; 
-            color: var(--tron-cyan); font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 900; 
-            margin-bottom: 20px; box-shadow: 0 0 15px rgba(0,240,255,0.3); text-shadow: 0 0 10px var(--tron-cyan);
+            color: var(--avengers-arc); font-family: 'Bebas Neue', sans-serif; font-size: 32px; font-weight: 400; 
+            margin-bottom: 20px; box-shadow: 0 0 18px rgba(0,229,255,0.25); text-shadow: 0 0 12px var(--avengers-arc);
         }
         .login-title, .password-title { 
-            font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 700; color: #fff; 
-            margin-bottom: 8px; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 10px var(--tron-cyan); 
+            font-family: 'Bebas Neue', sans-serif; font-size: 28px; font-weight: 400; color: #fff; 
+            margin-bottom: 8px; letter-spacing: 3px; text-transform: uppercase; text-shadow: 0 0 14px var(--avengers-arc); 
         }
-        .login-subtitle, .password-subtitle { color: var(--tron-text-muted); font-size: 14px; margin-bottom: 26px; line-height: 1.5; }
+        .login-subtitle, .password-subtitle { color: var(--avengers-text-muted); font-size: 14px; margin-bottom: 26px; line-height: 1.5; }
         
         .error-message, .password-error { 
-            background: rgba(255,0,0,0.1); border: 1px solid #ff3b3b; color: #ffb3b3; 
-            padding: 12px 14px; border-radius: 4px; font-size: 13px; margin-bottom: 15px; line-height: 1.45; 
+            background: rgba(230,36,41,0.10); border: 1px solid var(--avengers-crimson); color: #ffb3b3; 
+            padding: 12px 14px; border-radius: 2px; font-size: 13px; margin-bottom: 15px; line-height: 1.45; 
         }
         .password-success { 
-            background: rgba(0,255,170,0.1); border: 1px solid #00ffaa; color: #a8ffdc; 
-            padding: 12px 14px; border-radius: 4px; font-size: 13px; margin-bottom: 15px; line-height: 1.45; 
+            background: rgba(57,255,20,0.08); border: 1px solid var(--avengers-doom); color: #b8ffb0; 
+            padding: 12px 14px; border-radius: 2px; font-size: 13px; margin-bottom: 15px; line-height: 1.45; 
         }
         .password-requirements { 
-            background: rgba(0,0,0,0.4); border: 1px dashed var(--tron-border); border-radius: 4px; 
-            padding: 14px 16px; margin-bottom: 18px; color: var(--tron-text-muted); font-size: 12px; line-height: 1.7; 
+            background: rgba(0,0,0,0.45); border: 1px dashed var(--avengers-border); border-radius: 2px; 
+            padding: 14px 16px; margin-bottom: 18px; color: var(--avengers-text-muted); font-size: 12px; line-height: 1.7; 
         }
-        .password-requirements strong { color: var(--tron-cyan); letter-spacing: 1px; text-transform: uppercase; font-size: 11px; }
-        .forgot-password-button { color: var(--tron-magenta); font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; background: none; border: none; cursor: pointer; }
-        .forgot-password-button:hover { text-decoration: underline; text-shadow: 0 0 10px var(--tron-magenta); }
+        .password-requirements strong { color: var(--avengers-arc); letter-spacing: 1.5px; text-transform: uppercase; font-size: 11px; }
+        .forgot-password-button { color: var(--avengers-doom); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; background: none; border: none; cursor: pointer; font-family: 'Rajdhani', sans-serif; }
+        .forgot-password-button:hover { text-decoration: underline; text-shadow: 0 0 10px var(--avengers-doom); }
 
         /* ================= IDENTITY STRIP ================= */
         .identity-strip { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 12px; margin-bottom: 18px; }
         .identity-item { 
-            background: var(--tron-panel); border: 1px solid var(--tron-border); border-radius: 6px; 
-            padding: 16px 18px; box-shadow: inset 0 0 15px rgba(0,240,255,0.05); 
+            background: var(--avengers-panel); border: 1px solid var(--avengers-border); border-radius: 3px; 
+            border-left: 3px solid var(--avengers-arc);
+            padding: 16px 18px; box-shadow: inset 0 0 18px rgba(0,229,255,0.03); 
         }
-        .identity-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--tron-text-muted); font-weight: 700; margin-bottom: 6px; }
-        .identity-value { font-size: 15px; font-weight: 700; color: var(--tron-cyan); word-break: break-word; letter-spacing: 1px; }
+        .identity-label { font-size: 9px; text-transform: uppercase; letter-spacing: 2px; color: var(--avengers-text-muted); font-weight: 700; margin-bottom: 6px; }
+        .identity-value { font-size: 15px; font-weight: 700; color: var(--avengers-arc); word-break: break-word; letter-spacing: 1px; }
 
         /* ================= EMPLOYEE HEADING ================= */
         .employee-heading { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
         .avatar { 
-            width: 54px; height: 54px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; 
-            color: #fff; background: rgba(255,0,160,0.1); border: 1px solid var(--tron-magenta);
-            font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 900; box-shadow: 0 0 15px rgba(255,0,160,0.3);
+            width: 54px; height: 54px; flex-shrink: 0; border-radius: 3px; display: flex; align-items: center; justify-content: center; 
+            color: #fff; background: rgba(230,36,41,0.10); border: 1px solid var(--avengers-crimson);
+            font-family: 'Bebas Neue', sans-serif; font-size: 22px; font-weight: 400; box-shadow: 0 0 18px rgba(230,36,41,0.25);
+            letter-spacing: 1px;
         }
-        .employee-name { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: 1px; text-transform: uppercase; }
-        .employee-email { font-size: 13px; color: var(--tron-text-muted); margin-top: 3px; font-family: 'Share Tech Mono', monospace; }
+        .employee-name { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: 1.5px; text-transform: uppercase; }
+        .employee-email { font-size: 13px; color: var(--avengers-text-muted); margin-top: 3px; font-family: 'Share Tech Mono', monospace; }
 
         /* ================= BANNERS ================= */
         .entry-banner { 
-            display: flex; align-items: center; gap: 13px; background: rgba(0,240,255,0.05); 
-            border: 1px solid var(--tron-border); border-radius: 6px; padding: 16px 18px; margin-bottom: 18px; 
+            display: flex; align-items: center; gap: 13px; background: rgba(0,229,255,0.04); 
+            border: 1px solid var(--avengers-border); border-radius: 3px; padding: 16px 18px; margin-bottom: 18px; 
         }
         .entry-banner-icon { 
-            width: 40px; height: 40px; border-radius: 4px; display: flex; align-items: center; justify-content: center; 
-            background: rgba(0,240,255,0.1); color: var(--tron-cyan); font-size: 20px; border: 1px solid var(--tron-cyan);
+            width: 40px; height: 40px; border-radius: 2px; display: flex; align-items: center; justify-content: center; 
+            background: rgba(0,229,255,0.08); color: var(--avengers-arc); font-size: 20px; border: 1px solid var(--avengers-arc);
         }
-        .entry-banner-title { font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 1px; text-transform: uppercase; }
-        .entry-banner-text { font-size: 13px; color: var(--tron-text-muted); margin-top: 3px; line-height: 1.45; }
+        .entry-banner-title { font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 1.5px; text-transform: uppercase; }
+        .entry-banner-text { font-size: 13px; color: var(--avengers-text-muted); margin-top: 3px; line-height: 1.45; }
 
         .lock-notice { 
-            background: rgba(255,0,160,0.05); border: 1px solid var(--tron-magenta); color: #ffb3e6; 
-            border-radius: 4px; padding: 12px 15px; font-size: 12px; margin-bottom: 15px; font-weight: 600; 
+            background: rgba(230,36,41,0.06); border: 1px solid var(--avengers-crimson); color: #ffb3b3; 
+            border-radius: 2px; padding: 12px 15px; font-size: 12px; margin-bottom: 15px; font-weight: 600; 
         }
 
         /* ================= ATTENDANCE ================= */
@@ -232,199 +253,200 @@
         .attendance-option input { position: absolute; opacity: 0; pointer-events: none; }
         .attendance-label { 
             display: flex; align-items: center; justify-content: center; min-height: 56px; 
-            border-radius: 4px; border: 1px solid var(--tron-border); background: rgba(0,0,0,0.4); 
-            cursor: pointer; font-size: 14px; font-weight: 700; color: var(--tron-text-muted); 
-            transition: 0.2s; letter-spacing: 2px; text-transform: uppercase;
+            border-radius: 2px; border: 1px solid var(--avengers-border); background: rgba(0,0,0,0.45); 
+            cursor: pointer; font-size: 14px; font-weight: 700; color: var(--avengers-text-muted); 
+            transition: 0.2s; letter-spacing: 2.5px; text-transform: uppercase;
+            font-family: 'Bebas Neue', sans-serif; font-size: 17px;
         }
-        .attendance-label:hover { border-color: var(--tron-cyan); background: rgba(0,240,255,0.05); }
+        .attendance-label:hover { border-color: var(--avengers-arc); background: rgba(0,229,255,0.04); }
         .attendance-option input:checked + .attendance-label { 
-            background: rgba(0,240,255,0.15); border-color: var(--tron-cyan); color: var(--tron-cyan); 
-            box-shadow: 0 0 15px rgba(0,240,255,0.3), inset 0 0 10px rgba(0,240,255,0.1); 
+            background: rgba(0,229,255,0.10); border-color: var(--avengers-arc); color: var(--avengers-arc); 
+            box-shadow: 0 0 18px rgba(0,229,255,0.25), inset 0 0 12px rgba(0,229,255,0.06); 
         }
 
         /* ================= PERFORMANCE CARD ================= */
-        .performance-card { position: relative; overflow: hidden; border-radius: 8px; padding: 24px; margin-bottom: 18px; border: 1px solid; }
+        .performance-card { position: relative; overflow: hidden; border-radius: 3px; padding: 24px; margin-bottom: 18px; border: 1px solid; }
         .performance-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; pointer-events: none; }
         
-        .performance-card.above { border-color: rgba(0,255,170,0.6); box-shadow: 0 0 20px rgba(0,255,170,0.15); }
-        .performance-card.above::before { background: #00ffaa; box-shadow: 0 0 10px #00ffaa; }
+        .performance-card.above { border-color: rgba(57,255,20,0.55); box-shadow: 0 0 24px rgba(57,255,20,0.12); }
+        .performance-card.above::before { background: var(--avengers-doom); box-shadow: 0 0 12px var(--avengers-doom); }
         
-        .performance-card.target { border-color: var(--tron-cyan); box-shadow: 0 0 20px rgba(0,240,255,0.15); }
-        .performance-card.target::before { background: var(--tron-cyan); box-shadow: 0 0 10px var(--tron-cyan); }
+        .performance-card.target { border-color: var(--avengers-arc); box-shadow: 0 0 24px rgba(0,229,255,0.12); }
+        .performance-card.target::before { background: var(--avengers-arc); box-shadow: 0 0 12px var(--avengers-arc); }
         
-        .performance-card.below { border-color: rgba(255,180,0,0.6); box-shadow: 0 0 20px rgba(255,180,0,0.15); }
-        .performance-card.below::before { background: #ffb400; box-shadow: 0 0 10px #ffb400; }
+        .performance-card.below { border-color: rgba(201,162,39,0.55); box-shadow: 0 0 24px rgba(201,162,39,0.12); }
+        .performance-card.below::before { background: var(--avengers-gold); box-shadow: 0 0 12px var(--avengers-gold); }
         
-        .performance-card.neutral { border-color: rgba(255,255,255,0.2); }
+        .performance-card.neutral { border-color: rgba(255,255,255,0.15); }
         .performance-card.neutral::before { background: #fff; }
         
-        .performance-card.absent { border-color: rgba(255,59,59,0.6); box-shadow: 0 0 20px rgba(255,59,59,0.15); }
-        .performance-card.absent::before { background: #ff3b3b; box-shadow: 0 0 10px #ff3b3b; }
+        .performance-card.absent { border-color: rgba(230,36,41,0.55); box-shadow: 0 0 24px rgba(230,36,41,0.12); }
+        .performance-card.absent::before { background: var(--avengers-crimson); box-shadow: 0 0 12px var(--avengers-crimson); }
 
         .performance-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; position: relative; z-index: 1; }
         .performance-icon { 
-            width: 54px; height: 54px; border-radius: 6px; display: flex; align-items: center; justify-content: center; 
-            font-size: 26px; background: rgba(0,0,0,0.5); border: 1px solid var(--tron-border); 
+            width: 54px; height: 54px; border-radius: 3px; display: flex; align-items: center; justify-content: center; 
+            font-size: 26px; background: rgba(0,0,0,0.55); border: 1px solid var(--avengers-border); 
         }
-        .performance-title { font-family: 'Orbitron', sans-serif; font-size: 16px; font-weight: 700; color: #fff; letter-spacing: 1.5px; text-transform: uppercase; }
-        .performance-message { font-size: 13px; color: var(--tron-text-muted); margin-top: 4px; line-height: 1.45; }
+        .performance-title { font-family: 'Bebas Neue', sans-serif; font-size: 19px; font-weight: 400; color: #fff; letter-spacing: 2.5px; text-transform: uppercase; }
+        .performance-message { font-size: 13px; color: var(--avengers-text-muted); margin-top: 4px; line-height: 1.45; }
         
         .performance-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 17px; position: relative; z-index: 1; }
-        .performance-metric { background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 12px 14px; }
-        .metric-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--tron-text-muted); font-weight: 700; }
-        .metric-value { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 700; color: var(--tron-cyan); margin-top: 4px; text-shadow: 0 0 8px rgba(0,240,255,0.5); }
+        .performance-metric { background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.08); border-radius: 2px; padding: 12px 14px; }
+        .metric-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--avengers-text-muted); font-weight: 700; }
+        .metric-value { font-family: 'Bebas Neue', sans-serif; font-size: 24px; font-weight: 400; color: var(--avengers-arc); margin-top: 2px; text-shadow: 0 0 10px rgba(0,229,255,0.4); letter-spacing: 1px; }
         
         .progress-track { 
-            height: 10px; background: rgba(0,0,0,0.6); border: 1px solid var(--tron-border); 
-            border-radius: 2px; overflow: hidden; position: relative; z-index: 1; 
+            height: 10px; background: rgba(0,0,0,0.65); border: 1px solid var(--avengers-border); 
+            border-radius: 1px; overflow: hidden; position: relative; z-index: 1; 
         }
         .progress-bar { 
-            height: 100%; width: 0%; border-radius: 1px; background: var(--tron-cyan); 
-            box-shadow: 0 0 10px var(--tron-cyan); transition: width 0.45s ease; 
+            height: 100%; width: 0%; border-radius: 0; background: var(--avengers-arc); 
+            box-shadow: 0 0 12px var(--avengers-arc); transition: width 0.45s ease; 
         }
-        .performance-card.above .progress-bar { background: #00ffaa; box-shadow: 0 0 10px #00ffaa; }
-        .performance-card.below .progress-bar { background: #ffb400; box-shadow: 0 0 10px #ffb400; }
-        .performance-footnote { margin-top: 10px; font-size: 11px; color: var(--tron-text-muted); text-align: right; position: relative; z-index: 1; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .performance-card.above .progress-bar { background: var(--avengers-doom); box-shadow: 0 0 12px var(--avengers-doom); }
+        .performance-card.below .progress-bar { background: var(--avengers-gold); box-shadow: 0 0 12px var(--avengers-gold); }
+        .performance-footnote { margin-top: 10px; font-size: 10px; color: var(--avengers-text-muted); text-align: right; position: relative; z-index: 1; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; }
 
         /* ================= HOURLY LIST ================= */
         .hourly-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 15px; }
         .hourly-total { 
-            background: rgba(255,0,160,0.1); color: var(--tron-magenta); padding: 9px 14px; border-radius: 4px; 
-            font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 700; border: 1px solid var(--tron-magenta); 
-            box-shadow: 0 0 15px rgba(255,0,160,0.2); letter-spacing: 1px;
+            background: rgba(57,255,20,0.06); color: var(--avengers-doom); padding: 9px 14px; border-radius: 2px; 
+            font-family: 'Bebas Neue', sans-serif; font-size: 16px; font-weight: 400; border: 1px solid var(--avengers-doom); 
+            box-shadow: 0 0 16px rgba(57,255,20,0.15); letter-spacing: 2px;
         }
         .hour-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
         
         .hour-row { 
-            border: 1px solid var(--tron-border); border-radius: 6px; padding: 15px; 
-            background: rgba(0,0,0,0.4); transition: 0.2s; position: relative; 
+            border: 1px solid var(--avengers-border); border-radius: 3px; padding: 15px; 
+            background: rgba(0,0,0,0.45); transition: 0.2s; position: relative; 
         }
         .hour-row.current { 
-            border-color: var(--tron-cyan); background: rgba(0,240,255,0.05); 
-            box-shadow: 0 0 20px rgba(0,240,255,0.2), inset 0 0 10px rgba(0,240,255,0.05); 
+            border-color: var(--avengers-arc); background: rgba(0,229,255,0.04); 
+            box-shadow: 0 0 22px rgba(0,229,255,0.18), inset 0 0 12px rgba(0,229,255,0.04); 
             animation: hourRowGlow 2.5s ease-in-out infinite; 
         }
         @keyframes hourRowGlow { 
-            0%, 100% { box-shadow: 0 0 15px rgba(0,240,255,0.2), inset 0 0 10px rgba(0,240,255,0.05); } 
-            50% { box-shadow: 0 0 25px rgba(0,240,255,0.4), inset 0 0 15px rgba(0,240,255,0.1); } 
+            0%, 100% { box-shadow: 0 0 16px rgba(0,229,255,0.18), inset 0 0 12px rgba(0,229,255,0.04); } 
+            50% { box-shadow: 0 0 28px rgba(0,229,255,0.35), inset 0 0 18px rgba(0,229,255,0.08); } 
         }
-        .hour-row.locked { background: rgba(0,0,0,0.6); border-color: rgba(255,255,255,0.1); }
-        .hour-row.locked .hour-input { background: transparent; color: rgba(255,255,255,0.3); cursor: not-allowed; border: none; }
-        .hour-row.future { background: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.05); opacity: 0.6; }
-        .hour-row.future .hour-input { background: transparent; color: rgba(255,255,255,0.2); cursor: not-allowed; border: 1px dashed rgba(255,255,255,0.1); }
-        .hour-row.grace { border-color: var(--tron-magenta); background: rgba(255,0,160,0.05); box-shadow: 0 0 15px rgba(255,0,160,0.15); }
-        .hour-row.urgent { border-color: #ff3b3b; background: rgba(255,59,59,0.05); box-shadow: 0 0 20px rgba(255,59,59,0.2); }
+        .hour-row.locked { background: rgba(0,0,0,0.65); border-color: rgba(255,255,255,0.08); }
+        .hour-row.locked .hour-input { background: transparent; color: rgba(255,255,255,0.25); cursor: not-allowed; border: none; }
+        .hour-row.future { background: rgba(0,0,0,0.25); border-color: rgba(255,255,255,0.04); opacity: 0.55; }
+        .hour-row.future .hour-input { background: transparent; color: rgba(255,255,255,0.15); cursor: not-allowed; border: 1px dashed rgba(255,255,255,0.08); }
+        .hour-row.grace { border-color: var(--avengers-gold); background: rgba(201,162,39,0.04); box-shadow: 0 0 16px rgba(201,162,39,0.12); }
+        .hour-row.urgent { border-color: var(--avengers-crimson); background: rgba(230,36,41,0.05); box-shadow: 0 0 22px rgba(230,36,41,0.18); }
         
         .hour-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
         .hour-time { font-family: 'Share Tech Mono', monospace; font-size: 13px; font-weight: 700; color: #fff; }
         .hour-status { 
-            font-family: 'Orbitron', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 1px; 
-            padding: 4px 8px; border-radius: 2px; background: rgba(0,240,255,0.1); color: var(--tron-cyan); 
-            border: 1px solid rgba(0,240,255,0.3); 
+            font-family: 'Bebas Neue', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 1.5px; 
+            padding: 3px 8px; border-radius: 1px; background: rgba(0,229,255,0.08); color: var(--avengers-arc); 
+            border: 1px solid rgba(0,229,255,0.25); 
         }
-        .hour-row.current .hour-status { background: var(--tron-cyan); color: #000; box-shadow: 0 0 10px var(--tron-cyan); }
-        .hour-row.locked .hour-status { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); border-color: transparent; }
-        .hour-row.grace .hour-status { background: rgba(255,0,160,0.15); color: var(--tron-magenta); border-color: var(--tron-magenta); }
-        .hour-row.urgent .hour-status { background: #ff3b3b; color: #fff; border-color: #ff3b3b; animation: urgentBlink 1s ease-in-out infinite; }
+        .hour-row.current .hour-status { background: var(--avengers-arc); color: #000; box-shadow: 0 0 12px var(--avengers-arc); }
+        .hour-row.locked .hour-status { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.35); border-color: transparent; }
+        .hour-row.grace .hour-status { background: rgba(201,162,39,0.15); color: var(--avengers-gold); border-color: var(--avengers-gold); }
+        .hour-row.urgent .hour-status { background: var(--avengers-crimson); color: #fff; border-color: var(--avengers-crimson); animation: urgentBlink 1s ease-in-out infinite; }
         @keyframes urgentBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
 
         .hour-input { 
-            width: 100%; padding: 13px; border-radius: 4px; border: 1px solid var(--tron-border); 
+            width: 100%; padding: 13px; border-radius: 2px; border: 1px solid var(--avengers-border); 
             font-family: 'Share Tech Mono', monospace; font-size: 20px; font-weight: 700; text-align: center; 
-            outline: none; background: rgba(0,0,0,0.6); color: var(--tron-cyan); transition: 0.2s; 
-            text-shadow: 0 0 10px rgba(0,240,255,0.4);
+            outline: none; background: rgba(0,0,0,0.65); color: var(--avengers-arc); transition: 0.2s; 
+            text-shadow: 0 0 12px rgba(0,229,255,0.35);
         }
-        .hour-input:focus { border-color: var(--tron-cyan); box-shadow: 0 0 15px rgba(0,240,255,0.3); }
-        .hour-input:disabled { background: transparent; color: rgba(255,255,255,0.2); cursor: not-allowed; text-shadow: none; }
+        .hour-input:focus { border-color: var(--avengers-arc); box-shadow: 0 0 18px rgba(0,229,255,0.25); }
+        .hour-input:disabled { background: transparent; color: rgba(255,255,255,0.15); cursor: not-allowed; text-shadow: none; }
 
         .quick-actions { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
         .quick-btn { 
-            border: 1px solid var(--tron-border); background: transparent; color: var(--tron-text-muted); 
+            border: 1px solid var(--avengers-border); background: transparent; color: var(--avengers-text-muted); 
             font-family: 'Share Tech Mono', monospace; font-size: 12px; padding: 6px 12px; 
-            border-radius: 4px; cursor: pointer; transition: 0.15s; 
+            border-radius: 2px; cursor: pointer; transition: 0.15s; 
         }
-        .quick-btn:hover { background: rgba(0,240,255,0.1); color: var(--tron-cyan); border-color: var(--tron-cyan); }
+        .quick-btn:hover { background: rgba(0,229,255,0.08); color: var(--avengers-arc); border-color: var(--avengers-arc); }
         .quick-btn:active { transform: scale(0.95); }
-        .quick-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+        .quick-btn:disabled { opacity: 0.25; cursor: not-allowed; }
 
         /* ================= BOTTOM ACTIONS ================= */
         .bottom-actions { display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
-        .save-status { display: flex; align-items: center; gap: 10px; font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--tron-text-muted); }
-        .save-dot { width: 8px; height: 8px; border-radius: 50%; background: #00ffaa; box-shadow: 0 0 10px #00ffaa; }
-        .save-dot.saving { background: #ffb400; box-shadow: 0 0 10px #ffb400; animation: pulse 1s infinite; }
-        .save-dot.error { background: #ff3b3b; box-shadow: 0 0 10px #ff3b3b; }
+        .save-status { display: flex; align-items: center; gap: 10px; font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--avengers-text-muted); }
+        .save-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--avengers-doom); box-shadow: 0 0 10px var(--avengers-doom); }
+        .save-dot.saving { background: var(--avengers-gold); box-shadow: 0 0 10px var(--avengers-gold); animation: pulse 1s infinite; }
+        .save-dot.error { background: var(--avengers-crimson); box-shadow: 0 0 10px var(--avengers-crimson); }
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
         /* ================= REMARKS ================= */
-        .remarks-card { border: 1px solid var(--tron-magenta); box-shadow: 0 0 15px rgba(255,0,160,0.15); }
+        .remarks-card { border: 1px solid var(--avengers-gold); box-shadow: 0 0 18px rgba(201,162,39,0.10); }
         .remarks-header { display: flex; align-items: center; gap: 12px; margin-bottom: 13px; }
         .remarks-icon { 
-            width: 44px; height: 44px; border-radius: 4px; display: flex; align-items: center; justify-content: center; 
-            font-size: 21px; background: rgba(255,0,160,0.1); border: 1px solid var(--tron-magenta); color: var(--tron-magenta);
+            width: 44px; height: 44px; border-radius: 2px; display: flex; align-items: center; justify-content: center; 
+            font-size: 21px; background: rgba(201,162,39,0.08); border: 1px solid var(--avengers-gold); color: var(--avengers-gold);
         }
-        .remarks-title { font-family: 'Orbitron', sans-serif; font-size: 15px; font-weight: 700; color: var(--tron-magenta); text-transform: uppercase; letter-spacing: 1px; }
-        .remarks-sub { font-size: 12px; color: var(--tron-text-muted); margin-top: 3px; line-height: 1.45; }
+        .remarks-title { font-family: 'Bebas Neue', sans-serif; font-size: 17px; font-weight: 400; color: var(--avengers-gold); text-transform: uppercase; letter-spacing: 2px; }
+        .remarks-sub { font-size: 12px; color: var(--avengers-text-muted); margin-top: 3px; line-height: 1.45; }
         .remarks-shortfall { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 13px; }
-        .remarks-chip { background: rgba(0,0,0,0.5); border: 1px solid rgba(255,0,160,0.3); border-radius: 4px; padding: 6px 11px; font-family: 'Share Tech Mono', monospace; font-size: 11.5px; color: var(--tron-text-muted); }
+        .remarks-chip { background: rgba(0,0,0,0.5); border: 1px solid rgba(201,162,39,0.25); border-radius: 2px; padding: 6px 11px; font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--avengers-text-muted); }
         .remarks-input { 
-            width: 100%; min-height: 108px; resize: vertical; padding: 13px 15px; border-radius: 4px; 
-            border: 1px solid rgba(255,0,160,0.3); background: rgba(0,0,0,0.5); color: #fff; 
+            width: 100%; min-height: 108px; resize: vertical; padding: 13px 15px; border-radius: 2px; 
+            border: 1px solid rgba(201,162,39,0.25); background: rgba(0,0,0,0.5); color: #fff; 
             font-size: 14px; line-height: 1.5; outline: none; font-family: inherit; transition: 0.2s; 
         }
-        .remarks-input::placeholder { color: rgba(255,255,255,0.3); }
-        .remarks-input:focus { border-color: var(--tron-magenta); box-shadow: 0 0 15px rgba(255,0,160,0.2); }
-        .remarks-input:disabled { background: rgba(0,0,0,0.8); color: rgba(255,255,255,0.3); cursor: not-allowed; }
+        .remarks-input::placeholder { color: rgba(255,255,255,0.25); }
+        .remarks-input:focus { border-color: var(--avengers-gold); box-shadow: 0 0 18px rgba(201,162,39,0.18); }
+        .remarks-input:disabled { background: rgba(0,0,0,0.8); color: rgba(255,255,255,0.25); cursor: not-allowed; }
         .remarks-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 9px; flex-wrap: wrap; }
-        .remarks-counter { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--tron-text-muted); }
-        .remarks-status { font-size: 11.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
-        .remarks-status.missing { color: var(--tron-magenta); }
-        .remarks-status.ok { color: #00ffaa; }
-        .remarks-status.locked { color: var(--tron-text-muted); }
+        .remarks-counter { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--avengers-text-muted); }
+        .remarks-status { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+        .remarks-status.missing { color: var(--avengers-gold); }
+        .remarks-status.ok { color: var(--avengers-doom); }
+        .remarks-status.locked { color: var(--avengers-text-muted); }
 
         /* ================= REMINDERS & NOTIFICATIONS ================= */
         .reminder-banner { 
-            display: none; background: rgba(255,180,0,0.1); border: 1px solid #ffb400; 
-            border-radius: 6px; padding: 18px 22px; margin-bottom: 18px; 
-            box-shadow: 0 0 20px rgba(255,180,0,0.2); animation: reminderPulse 2s ease-in-out infinite; 
+            display: none; background: rgba(201,162,39,0.08); border: 1px solid var(--avengers-gold); 
+            border-radius: 3px; padding: 18px 22px; margin-bottom: 18px; 
+            box-shadow: 0 0 24px rgba(201,162,39,0.15); animation: reminderPulse 2s ease-in-out infinite; 
         }
         .reminder-banner.active { display: block; }
-        .reminder-banner.urgent { background: rgba(255,59,59,0.1); border-color: #ff3b3b; box-shadow: 0 0 20px rgba(255,59,59,0.2); }
+        .reminder-banner.urgent { background: rgba(230,36,41,0.08); border-color: var(--avengers-crimson); box-shadow: 0 0 24px rgba(230,36,41,0.18); }
         @keyframes reminderPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.01); } }
         .reminder-content { display: flex; align-items: center; gap: 15px; }
         .reminder-icon { font-size: 32px; flex-shrink: 0; animation: reminderShake 1.5s ease-in-out infinite; }
         @keyframes reminderShake { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
         .reminder-text-block { flex: 1; }
-        .reminder-title { font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700; color: #ffcf5c; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+        .reminder-title { font-family: 'Bebas Neue', sans-serif; font-size: 17px; font-weight: 400; color: var(--avengers-gold); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 2px; }
         .reminder-banner.urgent .reminder-title { color: #ff8a8a; }
-        .reminder-text { font-size: 13px; color: var(--tron-text-muted); line-height: 1.45; }
+        .reminder-text { font-size: 13px; color: var(--avengers-text-muted); line-height: 1.45; }
         .reminder-cta { 
-            background: #ffb400; color: #000; border: none; padding: 11px 18px; border-radius: 4px; 
-            font-family: 'Orbitron', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; 
-            white-space: nowrap; transition: 0.2s; letter-spacing: 1px; text-transform: uppercase;
+            background: var(--avengers-gold); color: #000; border: none; padding: 11px 18px; border-radius: 2px; 
+            font-family: 'Bebas Neue', sans-serif; font-size: 15px; font-weight: 400; cursor: pointer; 
+            white-space: nowrap; transition: 0.2s; letter-spacing: 2px; text-transform: uppercase;
         }
-        .reminder-banner.urgent .reminder-cta { background: #ff3b3b; color: #fff; }
+        .reminder-banner.urgent .reminder-cta { background: var(--avengers-crimson); color: #fff; }
         .reminder-cta:hover { transform: translateY(-1px); filter: brightness(1.2); }
 
         .notify-permission { 
-            display: none; background: rgba(0,240,255,0.05); border: 1px solid var(--tron-border); 
-            border-radius: 6px; padding: 16px 20px; margin-bottom: 18px; align-items: center; gap: 14px; 
+            display: none; background: rgba(0,229,255,0.04); border: 1px solid var(--avengers-border); 
+            border-radius: 3px; padding: 16px 20px; margin-bottom: 18px; align-items: center; gap: 14px; 
         }
         .notify-permission.active { display: flex; }
-        .notify-permission-icon { width: 40px; height: 40px; border-radius: 4px; background: rgba(0,240,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; border: 1px solid var(--tron-cyan); color: var(--tron-cyan); }
-        .notify-permission-text { flex: 1; font-size: 13px; color: var(--tron-text-muted); line-height: 1.45; }
-        .notify-permission-text strong { display: block; color: #fff; font-size: 14px; margin-bottom: 2px; letter-spacing: 1px; text-transform: uppercase; }
-        .notify-permission-btn { border: none; background: var(--tron-cyan); color: #000; padding: 10px 16px; border-radius: 4px; font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: 0.2s; text-transform: uppercase; letter-spacing: 1px; }
+        .notify-permission-icon { width: 40px; height: 40px; border-radius: 2px; background: rgba(0,229,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; border: 1px solid var(--avengers-arc); color: var(--avengers-arc); }
+        .notify-permission-text { flex: 1; font-size: 13px; color: var(--avengers-text-muted); line-height: 1.45; }
+        .notify-permission-text strong { display: block; color: #fff; font-size: 14px; margin-bottom: 2px; letter-spacing: 1.5px; text-transform: uppercase; }
+        .notify-permission-btn { border: none; background: var(--avengers-arc); color: #000; padding: 10px 16px; border-radius: 2px; font-family: 'Bebas Neue', sans-serif; font-size: 14px; font-weight: 400; cursor: pointer; white-space: nowrap; transition: 0.2s; text-transform: uppercase; letter-spacing: 2px; }
         .notify-permission-btn:hover { filter: brightness(1.2); transform: translateY(-1px); }
 
         /* ================= FOOTER ================= */
-        .footer { text-align: center; color: var(--tron-text-muted); font-family: 'Share Tech Mono', monospace; font-size: 12px; padding: 12px 0 25px; letter-spacing: 2px; text-transform: uppercase; }
+        .footer { text-align: center; color: var(--avengers-text-muted); font-family: 'Share Tech Mono', monospace; font-size: 11px; padding: 12px 0 25px; letter-spacing: 2.5px; text-transform: uppercase; }
 
         /* ================= CELEBRATION & DUCK ================= */
         #celebrationLayer { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
-        .confetti { position: absolute; top: -25px; width: 9px; height: 15px; border-radius: 2px; animation: confettiFall 2.5s ease-out forwards; }
+        .confetti { position: absolute; top: -25px; width: 9px; height: 15px; border-radius: 1px; animation: confettiFall 2.5s ease-out forwards; }
         @keyframes confettiFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
         
-        .duck { position: fixed; width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; transform: translate(-50%, -50%); will-change: left, top; z-index: 501; filter: drop-shadow(0 0 10px rgba(0,240,255,0.6)); pointer-events: none; transition: left 3s linear, top 3s linear; }
+        .duck { position: fixed; width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; transform: translate(-50%, -50%); will-change: left, top; z-index: 501; filter: drop-shadow(0 0 10px rgba(0,229,255,0.5)); pointer-events: none; transition: left 3s linear, top 3s linear; }
         .duck.no-transition { transition: none !important; }
         .duck svg { width: 100%; height: 100%; display: block; overflow: visible; }
         .duck.sitting svg { animation: duckBreathe 2s ease-in-out infinite; transform-origin: center bottom; }
@@ -432,10 +454,10 @@
         .duck.walking svg { animation: duckWaddle 0.35s ease-in-out infinite; transform-origin: center bottom; }
         .duck.jumping svg { animation: duckJump 1.2s ease-in-out; transform-origin: center bottom; }
         .duck.home svg { animation: duckHome 1.6s ease-in-out forwards; transform-origin: center bottom; }
-        .duck-bubble { position: fixed; padding: 7px 11px; background: var(--tron-panel); border: 1px solid var(--tron-magenta); border-radius: 4px; font-family: 'Share Tech Mono', monospace; font-size: 11px; font-weight: 700; color: var(--tron-magenta); box-shadow: 0 0 15px rgba(255,0,160,0.4); transform: translate(-50%, -100%); white-space: nowrap; opacity: 0; transition: opacity 0.4s ease, left 3s linear, top 3s linear; z-index: 502; pointer-events: none; text-transform: uppercase; letter-spacing: 1px; }
+        .duck-bubble { position: fixed; padding: 7px 11px; background: var(--avengers-panel); border: 1px solid var(--avengers-doom); border-radius: 2px; font-family: 'Share Tech Mono', monospace; font-size: 11px; font-weight: 700; color: var(--avengers-doom); box-shadow: 0 0 16px rgba(57,255,20,0.3); transform: translate(-50%, -100%); white-space: nowrap; opacity: 0; transition: opacity 0.4s ease, left 3s linear, top 3s linear; z-index: 502; pointer-events: none; text-transform: uppercase; letter-spacing: 1px; }
         .duck-bubble.no-transition { transition: opacity 0.4s ease !important; }
         .duck-bubble.show { opacity: 1; }
-        .duck-bubble::after { content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid var(--tron-magenta); }
+        .duck-bubble::after { content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid var(--avengers-doom); }
         @keyframes duckBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
         @keyframes duckWalkInPlace { 0% { transform: translateY(0) rotate(-3deg); } 25% { transform: translateY(-2px) rotate(0deg); } 50% { transform: translateY(0) rotate(3deg); } 75% { transform: translateY(-2px) rotate(0deg); } 100% { transform: translateY(0) rotate(-3deg); } }
         @keyframes duckWaddle { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
@@ -451,7 +473,7 @@
         @media (max-width: 600px) {
             .page { padding: 12px; }
             .header { padding: 22px; }
-            .header-title { font-size: 22px; }
+            .header-title { font-size: 26px; }
             .identity-strip, .attendance-grid, .hour-list { grid-template-columns: 1fr; }
             .card { padding: 18px; }
             .login-card, .password-card { padding: 26px; }
@@ -588,13 +610,13 @@
             <div id="loadingCard" class="card loading-card">
                 <div class="spinner"></div>
                 <div style="font-weight:800;color:#fff;">Loading your production profile...</div>
-                <div style="margin-top:7px;font-size:12px;color:var(--tron-text-muted);">Please wait.</div>
+                <div style="margin-top:7px;font-size:12px;color:var(--avengers-text-muted);">Please wait.</div>
             </div>
 
             <div id="fatalCard" class="card fatal-card hidden">
                 <div style="font-size:42px;margin-bottom:10px;">⚠️</div>
                 <div id="fatalTitle" style="font-size:20px;font-weight:850;color:#ff3b3b;">Unable to load</div>
-                <div id="fatalMessage" style="margin-top:8px;color:var(--tron-text-muted);font-size:13px;line-height:1.5;"></div>
+                <div id="fatalMessage" style="margin-top:8px;color:var(--avengers-text-muted);font-size:13px;line-height:1.5;"></div>
                 <button class="logout-button" style="margin-top:20px;" onclick="logoutEmployee()">Back to Login</button>
             </div>
 
@@ -756,7 +778,7 @@ const MAX_REMARKS_LENGTH = 500;
 
 
 /* =========================================================
-   TRON GRID WALLPAPER
+   AVENGERS DOOMSDAY GRID WALLPAPER
 ========================================================= */
 const skyCanvas = document.getElementById("skyCanvas");
 const skyCtx    = skyCanvas.getContext("2d");
@@ -765,10 +787,10 @@ let W = 0, H = 0;
 let gridOffset = 0;
 let lastSkyFrame = performance.now();
 
-const TRON_BG = "#02050b";
-const TRON_GRID = "rgba(0, 240, 255, 0.15)";
-const TRON_GRID_BRIGHT = "rgba(0, 240, 255, 0.4)";
-const TRON_HORIZON = "rgba(255, 0, 160, 0.4)"; // Magenta glow
+const AVENGERS_BG = "#08090c";
+const AVENGERS_GRID = "rgba(0, 229, 255, 0.10)";
+const AVENGERS_GRID_BRIGHT = "rgba(0, 229, 255, 0.3)";
+const AVENGERS_HORIZON = "rgba(57, 255, 20, 0.25)"; // Doom green glow
 
 function resizeSkyCanvas() {
     skyCanvas.width  = window.innerWidth;
@@ -783,11 +805,11 @@ function drawTronGrid(nowMs) {
     lastSkyFrame = nowMs;
     gridOffset = (gridOffset + deltaSec * 50) % 40; // Animate grid moving
 
-    skyCtx.fillStyle = TRON_BG;
+    skyCtx.fillStyle = AVENGERS_BG;
     skyCtx.fillRect(0, 0, W, H);
 
     // Perspective Grid
-    skyCtx.strokeStyle = TRON_GRID;
+    skyCtx.strokeStyle = AVENGERS_GRID;
     skyCtx.lineWidth = 1;
 
     const horizonY = H * 0.5;
@@ -821,14 +843,14 @@ function drawTronGrid(nowMs) {
 
     // Horizon Glow
     const grad = skyCtx.createLinearGradient(0, horizonY - 50, 0, horizonY + 50);
-    grad.addColorStop(0, "rgba(2, 5, 11, 0)");
-    grad.addColorStop(0.5, TRON_HORIZON);
-    grad.addColorStop(1, "rgba(2, 5, 11, 0)");
+    grad.addColorStop(0, "rgba(8, 9, 12, 0)");
+    grad.addColorStop(0.5, AVENGERS_HORIZON);
+    grad.addColorStop(1, "rgba(8, 9, 12, 0)");
     skyCtx.fillStyle = grad;
     skyCtx.fillRect(0, horizonY - 50, W, 100);
 
     // Dark overlay for readability
-    skyCtx.fillStyle = "rgba(2, 5, 11, 0.6)";
+    skyCtx.fillStyle = "rgba(8, 9, 12, 0.65)";
     skyCtx.fillRect(0, 0, W, H);
 
     requestAnimationFrame(drawTronGrid);
@@ -2094,7 +2116,7 @@ function checkHourReminder() {
         if ("Notification" in window && Notification.permission === "granted") {
             new Notification("Production Entry Reminder", {
                 body: `Only ${REMINDER_MINUTES_BEFORE_END} minutes left for ${HOUR_LABELS[index]}.`,
-                icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%2300f0ff'/></svg>"
+                icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%2300e5ff'/></svg>"
             });
         }
     } else {
@@ -2136,7 +2158,7 @@ function maybeShowNotificationPrompt() {
 function triggerCelebration() {
     const layer = $("celebrationLayer");
     if (!layer) return;
-    const colors = ['#00f0ff', '#ff00a0', '#8a2be2', '#00ffaa', '#ffffff'];
+    const colors = ['#00e5ff', '#39ff14', '#e62429', '#c9a227', '#ffffff'];
     
     for (let i = 0; i < 50; i++) {
         const confetti = document.createElement("div");
@@ -2168,23 +2190,23 @@ function createDuckSVG() {
     <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
         <defs>
             <linearGradient id="duckBody" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#00f0ff" />
-                <stop offset="100%" stop-color="#8a2be2" />
+                <stop offset="0%" stop-color="#00e5ff" />
+                <stop offset="100%" stop-color="#39ff14" />
             </linearGradient>
         </defs>
         <!-- Body -->
-        <ellipse cx="50" cy="65" rx="35" ry="25" fill="url(#duckBody)" stroke="#ff00a0" stroke-width="2"/>
+        <ellipse cx="50" cy="65" rx="35" ry="25" fill="url(#duckBody)" stroke="#e62429" stroke-width="2"/>
         <!-- Head -->
-        <circle cx="70" cy="40" r="20" fill="url(#duckBody)" stroke="#ff00a0" stroke-width="2"/>
+        <circle cx="70" cy="40" r="20" fill="url(#duckBody)" stroke="#e62429" stroke-width="2"/>
         <!-- Eye -->
         <circle cx="75" cy="35" r="4" fill="#ffffff" />
-        <circle cx="76" cy="35" r="2" fill="#02050b" />
+        <circle cx="76" cy="35" r="2" fill="#08090c" />
         <!-- Beak -->
-        <path d="M 85 40 L 98 45 L 85 50 Z" fill="#ff00a0" />
+        <path d="M 85 40 L 98 45 L 85 50 Z" fill="#c9a227" />
         <!-- Wing -->
-        <path d="M 30 60 Q 40 50 50 65 Q 40 75 30 60 Z" fill="#ffffff" opacity="0.3" stroke="#00f0ff" stroke-width="1"/>
+        <path d="M 30 60 Q 40 50 50 65 Q 40 75 30 60 Z" fill="#ffffff" opacity="0.25" stroke="#00e5ff" stroke-width="1"/>
         <!-- Legs -->
-        <path d="M 35 85 L 35 95 M 45 85 L 45 95" stroke="#ff00a0" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 35 85 L 35 95 M 45 85 L 45 95" stroke="#e62429" stroke-width="3" stroke-linecap="round"/>
     </svg>
     `;
 }
